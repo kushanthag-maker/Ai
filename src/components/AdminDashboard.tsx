@@ -40,6 +40,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
 
   const handleAdminLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanPass = adminPassword.trim();
+    if (!cleanPass) {
+      setAuthError('Please enter your security key.');
+      return;
+    }
+
     setAuthLoading(true);
     setAuthError(null);
 
@@ -47,19 +53,26 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
       const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password: adminPassword }),
+        body: JSON.stringify({ password: cleanPass }),
       });
-      const data = await res.json();
+      
+      let data: any = null;
+      try {
+        data = await res.json();
+      } catch (parseErr) {
+        data = null;
+      }
 
-      if (data.success) {
+      if (res.ok && data?.success) {
         setIsAdminAuthenticated(true);
         localStorage.setItem('dnd_admin_token', data.adminToken);
         fetchAdminData();
       } else {
-        setAuthError(data.message || 'Access Denied: Invalid security credentials.');
+        setAuthError(data?.message || 'Access Denied: Invalid security key.');
       }
-    } catch (err) {
-      setAuthError('Connection error to DND Security Cluster.');
+    } catch (err: any) {
+      console.error('Admin authentication error:', err);
+      setAuthError('Unable to connect to server. Please try again.');
     } finally {
       setAuthLoading(false);
     }
