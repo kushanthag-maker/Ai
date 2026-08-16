@@ -225,17 +225,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
                   <input
                     type="password"
                     required
-                    placeholder="Enter security key (e.g. dnd2026)"
+                    placeholder="Enter security key"
                     value={adminPassword}
                     onChange={(e) => setAdminPassword(e.target.value)}
                     className="w-full bg-zinc-950 border border-zinc-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-red-500"
                   />
-                </div>
-
-                <div className="p-2.5 bg-zinc-950/60 border border-dashed border-zinc-800 rounded-lg text-left">
-                  <p className="text-[11px] text-zinc-400">
-                    Default Master Key: <code className="text-red-400 font-mono font-bold">dnd2026</code> or <code className="text-red-400 font-mono font-bold">admin123</code>
-                  </p>
                 </div>
 
                 <button
@@ -307,10 +301,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
                       </div>
                       <span className="text-xs text-zinc-400 font-semibold uppercase tracking-wider">Total AI Requests</span>
                       <div className="text-3xl font-black text-zinc-100 font-mono mt-1">
-                        {stats?.overview.totalRequests ?? 184}
+                        {stats?.overview.totalRequests ?? 0}
                       </div>
                       <span className="text-[11px] text-emerald-400 flex items-center gap-1 mt-1 font-medium">
-                        <ArrowUpRight className="w-3.5 h-3.5" /> +24% from previous cycle
+                        <ArrowUpRight className="w-3.5 h-3.5" /> Real-time telemetry log
                       </span>
                     </div>
 
@@ -320,10 +314,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
                       </div>
                       <span className="text-xs text-zinc-400 font-semibold uppercase tracking-wider">Today&apos;s Requests</span>
                       <div className="text-3xl font-black text-amber-400 font-mono mt-1">
-                        {stats?.overview.todayRequests ?? 64}
+                        {stats?.overview.todayRequests ?? 0}
                       </div>
                       <span className="text-[11px] text-zinc-400 mt-1 block">
-                        Active daily execution volume
+                        Avg latency: {stats?.overview.avgLatencyMs ?? 0}ms
                       </span>
                     </div>
 
@@ -333,12 +327,12 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
                       </div>
                       <span className="text-xs text-zinc-400 font-semibold uppercase tracking-wider">Total Registered Users</span>
                       <div className="text-3xl font-black text-zinc-100 font-mono mt-1">
-                        {stats?.overview.totalUsers ?? 5}
+                        {stats?.overview.totalUsers ?? 0}
                       </div>
                       <div className="flex items-center gap-2 mt-1 text-[11px]">
-                        <span className="text-amber-400 font-bold">{stats?.overview.proUsers ?? 2} PRO</span>
+                        <span className="text-amber-400 font-bold">{stats?.overview.proUsers ?? 0} PRO</span>
                         <span className="text-zinc-500">&bull;</span>
-                        <span className="text-zinc-400">{stats?.overview.freeUsers ?? 3} FREE</span>
+                        <span className="text-zinc-400">{stats?.overview.freeUsers ?? 0} FREE</span>
                       </div>
                     </div>
 
@@ -351,7 +345,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose 
                         AES-256-GCM ACTIVE
                       </div>
                       <span className="text-[11px] text-zinc-400 mt-1 block">
-                        OTP Mailer: zayraxmini@gmail.com
+                        OTP Relay: zayraxmini@gmail.com
                       </span>
                     </div>
                   </div>

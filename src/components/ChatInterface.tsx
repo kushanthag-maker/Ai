@@ -76,7 +76,7 @@ export const ChatInterface: React.FC<ChatInterfaceProps> = ({
           <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
           <span className="font-mono text-zinc-300 font-semibold">Active Engine:</span>
           <span className="text-red-400 font-mono">
-            {selectedEngine === 'hashu-api' ? 'Hashu AI Custom Railway Proxy' : 'Gemini 3.7 Flash Developer Model'}
+            {selectedEngine === 'hashu-api' ? 'Hashu AI Custom Railway Proxy (Active)' : 'DND High-Performance Core Engine'}
           </span>
         </div>
 

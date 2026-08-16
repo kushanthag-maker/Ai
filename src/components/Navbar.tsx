@@ -33,25 +33,25 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Central Controls: Engine Switcher & Sandbox */}
         <div className="hidden md:flex items-center gap-2 bg-zinc-900/90 p-1 rounded-xl border border-zinc-800">
           <button
-            onClick={() => onSelectEngine('gemini-flash')}
+            onClick={() => onSelectEngine('hashu-api')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
-              selectedEngine === 'gemini-flash'
+              selectedEngine === 'hashu-api'
                 ? 'bg-red-600 text-white shadow-md'
                 : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" /> Gemini 3.7 Flash
+            <Terminal className="w-3.5 h-3.5" /> Hashu Railway AI
           </button>
 
           <button
-            onClick={() => onSelectEngine('hashu-api')}
+            onClick={() => onSelectEngine('dnd-core')}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
-              selectedEngine === 'hashu-api'
+              selectedEngine === 'dnd-core'
                 ? 'bg-zinc-800 text-red-400 border border-red-900/50 shadow-md'
                 : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
-            <Terminal className="w-3.5 h-3.5 text-red-400" /> Hashu Railway AI
+            <Sparkles className="w-3.5 h-3.5 text-red-400" /> DND Core AI
           </button>
 
           <div className="h-4 w-px bg-zinc-700 mx-1" />

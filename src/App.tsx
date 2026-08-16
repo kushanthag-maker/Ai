@@ -12,7 +12,7 @@ export default function App() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [showPlayground, setShowPlayground] = useState(false);
-  const [selectedEngine, setSelectedEngine] = useState<string>('gemini-flash');
+  const [selectedEngine, setSelectedEngine] = useState<string>('hashu-api');
 
   // Active sandbox code & language
   const [sandboxCode, setSandboxCode] = useState<string>(`// DND X AI Coding Sandbox
@@ -46,7 +46,7 @@ greetHacker("Elite Developer");
 High-security coding intelligence engineered for full-stack software development, security auditing, and algorithm mastery.
 
 **Available Capabilities:**
-- ⚡ **Dual AI Architecture**: Gemini 3.7 Flash & Hashu Custom AI Engine.
+- ⚡ **Hashu AI Engine**: Fast, unthrottled coding intelligence.
 - 🔒 **End-to-End Cryptography**: SHA-256 session integrity, AES-256-GCM data encryption.
 - 📧 **5-Minute OTP Verification**: Automated mailer from \`zayraxmini@gmail.com\`.
 - 🛠️ **Live Sandbox Playground**: Run JavaScript/TypeScript/HTML directly in the browser.
@@ -54,7 +54,7 @@ High-security coding intelligence engineered for full-stack software development
 
 *How can DND AI assist your development today? Ask a question or click any quick prompt below.*`,
         timestamp: Date.now(),
-        model: 'DND Core Intelligence',
+        model: 'Hashu AI Engine',
         latencyMs: 120,
         tokens: 180,
       },
