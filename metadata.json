@@ -1,0 +1,6 @@
+{
+  "name": "DND X AI - Coding Intelligence",
+  "description": "Next-generation high-security coding AI platform with dual-engine intelligence, encrypted sessions, OTP authentication, and real-time admin analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
